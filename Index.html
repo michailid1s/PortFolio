@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nikos Michailidis – Junior Web Developer</title>
+<meta name="description" content="Junior Web Developer and MSc Big Data Analytics student based in Thessaloniki.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c111b; --ink:#e8ecf3; --muted:#98a2b3; --line:rgba(255,255,255,.10);
+  --accent:#6ea0ff; --dot:110,160,255;
+  color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+#dots{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:44rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400;margin:0;line-height:1.2}
+
+header{display:flex;justify-content:space-between;align-items:baseline;padding:2rem 0}
+header a{color:var(--muted);text-decoration:none;font-size:.9rem;margin-left:1.5rem}
+header a:hover{color:var(--ink)}
+header .name{margin:0;color:var(--ink);font-family:Newsreader,Georgia,serif;font-size:1.15rem}
+
+.intro{padding:5rem 0 4rem}
+.intro h1{font-size:clamp(2.1rem,6vw,3.25rem);letter-spacing:-.015em;margin-bottom:1.25rem}
+.intro p{color:var(--muted);font-size:1.125rem;max-width:36rem;margin:0 0 1.75rem}
+.intro .actions a{margin-right:1.5rem;font-weight:500}
+
+section{padding:3rem 0;border-top:1px solid var(--line)}
+section>h2{font-size:1.5rem;margin-bottom:2rem}
+.group{font-size:.9rem;color:var(--accent);font-weight:500;margin:2rem 0 .5rem}
+.group:first-of-type{margin-top:0}
+
+.project{padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.project:last-child{border-bottom:0}
+.project h3{font-size:1.25rem;margin-bottom:.35rem}
+.project p{margin:0 0 .6rem;color:var(--muted);max-width:36rem}
+.meta{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.9rem}
+.meta .tech{color:var(--muted)}
+
+dl{margin:0;display:grid;grid-template-columns:8.5rem 1fr;gap:.75rem 1.5rem}
+dt{color:var(--muted);font-size:.95rem}
+dd{margin:0}
+
+.about p{margin:0 0 1rem;max-width:36rem}
+.edu{margin-top:1.5rem}
+.edu strong{font-weight:500}
+.edu span{display:block;color:var(--muted);font-size:.95rem;margin-bottom:.9rem}
+
+footer{padding:3rem 0 4rem;border-top:1px solid var(--line)}
+footer p{margin:0 0 .5rem}
+footer .small{color:var(--muted);font-size:.85rem;margin-top:2rem}
+
+@media (max-width:36rem){
+  header nav a:not(:last-child){display:none}
+  dl{grid-template-columns:1fr;gap:.15rem}
+  dd{margin-bottom:.75rem}
+  .intro{padding:3rem 0 2.5rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="dots" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <a class="name" href="#">Nikos Michailidis</a>
+    <nav aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Junior Web Developer.</h1>
+      <p>I design and build responsive websites and web applications, with a growing focus on Python and data. Based in Thessaloniki, open to remote and hybrid work.</p>
+      <div class="actions">
+        <a href="#projects">Check out the projects</a>
+        <a href="Nikos_Michailidis_CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+
+    <section id="projects" aria-labelledby="h-projects">
+      <h2 id="h-projects">Projects</h2>
+      <div id="list"></div>
+    </section>
+
+    <section id="skills" aria-labelledby="h-skills">
+      <h2 id="h-skills">Skills</h2>
+      <dl id="skill-list"></dl>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="h-about">
+      <h2 id="h-about">About</h2>
+      <p>I have been building websites since 2024, handling each project from design through to deployment, with a focus on clean layout, typography and cross-browser compatibility.</p>
+      <p>I hold a BSc in Computer Science and am now pursuing an MSc in Big Data Analytics, focusing on machine learning, big data processing and data engineering.</p>
+      <div class="edu">
+        <strong>MSc in Big Data Analytics</strong>
+        <span>University of Derby, Thessaloniki. 2026 – 2028</span>
+        <strong>BSc in Computer Science</strong>
+        <span>University of Derby, Thessaloniki. 2023 – 2026</span>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <h2 style="font-size:1.5rem;margin-bottom:1rem">Contact</h2>
+    <p>For collaboration or opportunities, write to me at <a href="mailto:mixnikos123@gmail.com">mixnikos123@gmail.com</a> or call <a href="tel:+306986518120">+30 698 651 8120</a></p>
+    <p><a href="https://www.linkedin.com/in/nikos-michailidis-914a62309/" rel="noopener">LinkedIn</a> &nbsp;&nbsp; <a href="https://github.com/michailid1s" rel="noopener">GitHub</a></p>
+    <p class="small">© <span id="year"></span> Nikos Michailidis</p>
+  </footer>
+</div>
+
+<script>
+const PROJECTS = [
+  { type:"web", title:"Revolut Concept Redesign", date:"June 2026",
+    desc:"A concept redesign of the Revolut website with interactive elements: a card selector, a currency exchange calculator, card freeze controls, spending insights and savings goals. It includes scroll animations and light and dark themes.",
+    tech:"HTML, CSS, JavaScript, GSAP", live:"https://michailid1s.github.io/Revolut_Demo_Web/", code:"" },
+  { type:"web", title:"Chrome Hearts Demo Website", date:"Dec 2025 – Jan 2026",
+    desc:"A responsive, visually accurate replica of the Chrome Hearts brand website, focused on typography, layout fidelity and cross-browser compatibility.",
+    tech:"HTML, CSS", live:"https://michailid1s.github.io/Chrome_Hearts_Demo_Web/home_page.html", code:"" },
+  { type:"web", title:"MET Hotel Demo Website, Thessaloniki", date:"Mar 2025 – Apr 2025",
+    desc:"A promotional website for a hotel in Thessaloniki, with booking-oriented UI, clean navigation, image galleries and a contact section.",
+    tech:"HTML, CSS", live:"https://michailid1s.github.io/MET_Hotel_Demo_Web/homepage.html", code:"" },
+  { type:"web", title:"BMW Demo Website", date:"Nov 2024 – Dec 2024",
+    desc:"A static multi-page website presenting BMW vehicle models, built with CSS grid and flexbox for a modern, mobile-friendly experience.",
+    tech:"HTML, CSS", live:"https://michailid1s.github.io/BMW_Demo_Web/homepage.html", code:"" },
+  { type:"data", title:"Network Traffic Analyzer (team project)", date:"Jan 2025 – Apr 2025",
+    desc:"A tool for capturing, analysing and visualising network traffic in real time. I contributed to the modular architecture, which covers capture, parsing, analysis, database and export layers, and to protocol parsers for HTTP, TCP, DNS, ARP and ICMP with anomaly detection for security threats. It includes a web dashboard.",
+    tech:"Python, Scapy, SQLite, Dash/Plotly, pandas", live:"", code:"" }
+];
+const GROUPS = { web:"Web Development", data:"Software & Data" };
+const SKILLS = {
+  "Web":           "HTML5, CSS3, JavaScript, React, Responsive Design, Cross-Browser Compatibility",
+  "Python & data": "Python, SQL, SQLite, pandas, Dash/Plotly, Scapy",
+  "Tools":         "Git/GitHub, VS Code, REST APIs",
+  "Concepts":      "OOP, Agile/Scrum, TCP/IP, HTTP, DNS"
+};
+/* ========================== */
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.getElementById("list").innerHTML = Object.keys(GROUPS).map(g => {
+  const items = PROJECTS.filter(p => p.type === g);
+  if (!items.length) return "";
+  return `<h3 class="group">${GROUPS[g]}</h3>` + items.map(p => `
+    <article class="project">
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.desc)}</p>
+      <div class="meta">
+        <span class="tech">${esc(p.date)}</span>
+        <span class="tech">${esc(p.tech)}</span>
+        ${p.live ? `<a href="${esc(p.live)}" target="_blank" rel="noopener">Live site</a>` : ""}
+        ${p.code ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">Code</a>` : ""}
+      </div>
+    </article>`).join("");
+}).join("");
+
+document.getElementById("skill-list").innerHTML =
+  Object.entries(SKILLS).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* small drifting dots in the background (loops forever) */
+(function(){
+  const cv = document.getElementById("dots"), ctx = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let w, h, dots = [];
+  const rgb = getComputedStyle(document.documentElement).getPropertyValue("--dot").trim();
+
+  function setup(){
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(90, Math.round(w * h / 16000));
+    dots = Array.from({length:n}, () => ({
+      x: Math.random()*w, y: Math.random()*h,
+      r: 1 + Math.random()*1.8,
+      a: .18 + Math.random()*.32,
+      vx: (Math.random()-.5)*.18,
+      vy: -.05 - Math.random()*.16
+    }));
+  }
+  function draw(){
+    ctx.clearRect(0, 0, w, h);
+    for (const d of dots) {
+      if (!still) {
+        d.x += d.vx; d.y += d.vy;
+        if (d.y < -4) { d.y = h + 4; d.x = Math.random()*w; }
+        if (d.x < -4) d.x = w + 4; else if (d.x > w + 4) d.x = -4;
+      }
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, 6.2832);
+      ctx.fillStyle = `rgba(${rgb},${d.a})`;
+      ctx.fill();
+    }
+    if (!still) requestAnimationFrame(draw);
+  }
+  addEventListener("resize", () => { setup(); if (still) draw(); });
+  setup(); draw();
+})();
+</script>
+</body>
+</html>

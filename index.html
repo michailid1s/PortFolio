@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0c111b; --ink:#e8ecf3; --muted:#98a2b3; --line:rgba(255,255,255,.10);
-  --accent:#6ea0ff; --dot:110,160,255;
+  --bg:#07090f; --ink:#e9ecf4; --muted:#9099ab; --line:rgba(255,255,255,.08);
+  --accent:#a78bfa; --dot:167,139,250;
   color-scheme:dark;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -19,7 +19,7 @@
 #dots{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .wrap{position:relative;z-index:1}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:radial-gradient(60rem 36rem at 50% -8%,rgba(var(--dot),.11),transparent 65%) fixed,var(--bg);color:var(--ink);font:400 1rem/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -34,14 +34,23 @@ header .name{margin:0;color:var(--ink);font-family:Newsreader,Georgia,serif;font
 .intro{padding:5rem 0 4rem}
 .intro h1{font-size:clamp(2.1rem,6vw,3.25rem);letter-spacing:-.015em;margin-bottom:1.25rem}
 .intro p{color:var(--muted);font-size:1.125rem;max-width:36rem;margin:0 0 1.75rem}
-.intro .actions a{margin-right:1.5rem;font-weight:500}
+.badge{display:inline-flex;align-items:center;gap:.6rem;padding:.35rem .9rem;border:1px solid var(--line);border-radius:999px;font-size:.85rem;color:var(--muted);margin-bottom:1.5rem}
+.badge i{width:.5rem;height:.5rem;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%,100%{box-shadow:0 0 0 .5rem rgba(74,222,128,0)}}
+.intro .actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.intro .btn{padding:.75rem 1.5rem;font-size:1rem}
+.stats{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;margin-top:3rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+.stats strong{display:block;font:400 1.75rem/1.2 Newsreader,Georgia,serif;color:var(--ink)}
+.stats span{color:var(--muted);font-size:.85rem}
 
 section{padding:3rem 0;border-top:1px solid var(--line)}
 section>h2{font-size:1.5rem;margin-bottom:2rem}
 .group{font-size:.9rem;color:var(--accent);font-weight:500;margin:2rem 0 .5rem}
 .group:first-of-type{margin-top:0}
 
-.project{padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.project{display:grid;grid-template-columns:12rem 1fr;gap:1.5rem;align-items:start;padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.thumb{position:relative;aspect-ratio:16/10;border-radius:.75rem;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,rgba(var(--dot),.30),rgba(var(--dot),.04));display:grid;place-items:center;font-family:Newsreader,Georgia,serif;font-size:1.9rem;color:var(--accent);letter-spacing:.02em}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .project:last-child{border-bottom:0}
 .project h3{font-size:1.25rem;margin-bottom:.35rem}
 .project p{margin:0 0 .6rem;color:var(--muted);max-width:36rem}
@@ -50,30 +59,53 @@ section>h2{font-size:1.5rem;margin-bottom:2rem}
 .links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
 .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem 1rem;border-radius:999px;font-size:.9rem;font-weight:500;text-decoration:none;border:1px solid var(--accent);transition:background .15s,color .15s}
 .btn.live{background:var(--accent);color:var(--bg)}
-.btn.live:hover{background:#9bbcff;border-color:#9bbcff}
+.btn.live:hover{background:#c4b5fd;border-color:#c4b5fd}
 .btn.code{color:var(--accent);background:transparent}
-.btn.code:hover{background:rgba(110,160,255,.14)}
+.btn.code:hover{background:rgba(167,139,250,.14)}
 
 dl{margin:0;display:grid;grid-template-columns:8.5rem 1fr;gap:.75rem 1.5rem}
-dt{color:var(--muted);font-size:.95rem}
-dd{margin:0}
+dt{color:var(--ink);font-size:.95rem;font-weight:500}
+dd{margin:0;color:var(--muted)}
 
-.about p{margin:0 0 1rem;max-width:36rem}
+.about p{margin:0 0 1rem;max-width:36rem;color:var(--muted)}
 .edu{margin-top:1.5rem}
 .edu strong{font-weight:500}
 .edu span{display:block;color:var(--muted);font-size:.95rem;margin-bottom:.9rem}
 
 footer{padding:3rem 0 4rem;border-top:1px solid var(--line)}
 footer p{margin:0 0 .5rem}
-footer .small{color:var(--muted);font-size:.85rem;margin-top:2rem}
+footer h2{font-size:1.75rem;margin-bottom:.75rem}
+footer .lead{color:var(--muted);font-size:1.0625rem;max-width:36rem;margin-bottom:1.75rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.card{display:block;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:.9rem;background:rgba(255,255,255,.03);text-decoration:none;transition:border-color .15s,background .15s,transform .15s}
+.card:hover{border-color:var(--accent);background:rgba(var(--dot),.08);transform:translateY(-2px)}
+.card .k{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.2rem}
+.card .v{color:var(--ink);font-weight:500;overflow-wrap:anywhere}
+.card .v b{color:var(--accent);font-weight:500}
+.feedback{margin-top:1.25rem;padding:1.5rem;border:1px solid var(--line);border-radius:1rem;background:linear-gradient(135deg,rgba(var(--dot),.10),rgba(var(--dot),.02))}
+.feedback h3{font-size:1.3rem;margin-bottom:.4rem}
+.feedback p{margin:0 0 1rem;color:var(--muted);max-width:36rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.chip{font:500 .9rem Inter,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:rgba(var(--dot),.18);color:var(--accent)}
+.feedback textarea{display:block;width:100%;resize:vertical;margin-bottom:1rem;padding:.75rem .9rem;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:.7rem;font:400 .95rem/1.5 Inter,system-ui,sans-serif}
+.feedback textarea::placeholder{color:var(--muted)}
+.feedback button.btn{font-family:inherit;cursor:pointer}
+.feedback button.btn:disabled{opacity:.6;cursor:default}
+.fb-status{margin:.9rem 0 0!important;min-height:1.5rem;font-size:.9rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+footer .small{color:var(--muted);font-size:.85rem;margin-top:2.5rem}
 
 @media (max-width:36rem){
   header nav a:not(:last-child){display:none}
   dl{grid-template-columns:1fr;gap:.15rem}
+  .project{grid-template-columns:1fr;gap:1rem}
+  .cards{grid-template-columns:1fr}
   dd{margin-bottom:.75rem}
   .intro{padding:3rem 0 2.5rem}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.badge i{animation:none}.card{transition:none}}
 </style>
 </head>
 <body>
@@ -91,11 +123,17 @@ footer .small{color:var(--muted);font-size:.85rem;margin-top:2rem}
 
   <main>
     <div class="intro">
-      <h1>Junior Web Developer.</h1>
-      <p>I design and create websites to meet all business needs. My goal is to deliver a professional and functional website. Based in Thessaloniki.</p>
+      <div class="badge"><i aria-hidden="true"></i>Open to junior roles and freelance projects</div>
+      <h1>Junior Web Developer</h1>
+      <p>I turn ideas into fast, polished websites that look great on every screen and help your business stand out online. From the first sketch to the final launch, I care about every detail, so you get a site people remember and want to come back to.</p>
       <div class="actions">
-        <a href="#projects">Check out the projects</a>
-        <a href="file:///C:/Users/mixni/Downloads/Nikos_Michailidis_CV.pdf" download>Download CV</a>
+        <a class="btn live" href="#projects">See my work <span aria-hidden="true">→</span></a>
+        <a class="btn code" href="Nikos_Michailidis_CV.pdf" download>Download CV</a>
+      </div>
+      <div class="stats">
+        <div><strong id="stat-projects">12</strong><span>Projects built</span></div>
+        <div><strong>2024</strong><span>Building websites since</span></div>
+        <div><strong>BSc + MSc</strong><span>Computer Science &amp; Big Data</span></div>
       </div>
     </div>
 
@@ -124,42 +162,73 @@ footer .small{color:var(--muted);font-size:.85rem;margin-top:2rem}
   </main>
 
   <footer id="contact">
-    <h2 style="font-size:1.5rem;margin-bottom:1rem">Contact</h2>
-    <p>For collaboration or opportunities, write to me at <a href="mailto:mixnikos123@gmail.com">mixnikos123@gmail.com</a> or call <a href="tel:+306986518120">+30 698 651 8120</a></p>
-    <p><a href="https://www.linkedin.com/in/nikos-michailidis-914a62309/" rel="noopener">LinkedIn</a> &nbsp;&nbsp; <a href="https://github.com/michailid1s" rel="noopener">GitHub</a></p>
-    <p class="small">© <span id="year"></span> Nikos Michailidis</p>
+    <h2>Let’s build something great together</h2>
+    <p class="lead">Have a project in mind, a role to fill, or just want to say hello? I’d love to hear about it. Whether you need a new website for your business or a team member who loves learning fast, send me a message and I’ll get back to you.</p>
+    <div class="cards">
+      <a class="card" href="mailto:mixnikos123@gmail.com"><span class="k">Email</span><span class="v">mixnikos123@gmail.com</span></a>
+      <a class="card" href="tel:+306986518120"><span class="k">Phone</span><span class="v">+30 698 651 8120</span></a>
+      <a class="card" href="https://www.linkedin.com/in/nikos-michailidis-914a62309/" rel="noopener"><span class="k">LinkedIn</span><span class="v">Nikos Michailidis <b>↗</b></span></a>
+      <a class="card" href="https://github.com/michailid1s" rel="noopener"><span class="k">GitHub</span><span class="v">michailid1s <b>↗</b></span></a>
+    </div>
+    <form class="feedback" id="feedback" novalidate>
+      <h3>Enjoyed what you saw?</h3>
+      <p>Tell me what you liked. It only takes a few seconds and it genuinely makes my day.</p>
+      <div class="chips" role="group" aria-label="What did you like?">
+        <button type="button" class="chip" aria-pressed="false">The portfolio</button>
+        <button type="button" class="chip" aria-pressed="false">The design</button>
+        <button type="button" class="chip" aria-pressed="false">The projects</button>
+        <button type="button" class="chip" aria-pressed="false">Working together</button>
+      </div>
+      <textarea id="fb-msg" rows="2" maxlength="300" placeholder="Add a short message (optional)" aria-label="Short message"></textarea>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn live" type="submit">Send feedback <span aria-hidden="true">♥</span></button>
+      <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="small">Based in Thessaloniki, Greece · © <span id="year"></span> Nikos Michailidis</p>
   </footer>
 </div>
 
 <script>
 const PROJECTS = [
-  { type:"web", title:"Revolut Concept Redesign", date:"June 2026",
+  { type:"web", title:"Revolut Concept Redesign", img:"images/revolut.jpg", date:"June 2026",
     desc:"A concept redesign of the Revolut website with interactive elements: a card selector, a currency exchange calculator, card freeze controls, spending insights and savings goals. It includes scroll animations and light and dark themes.",
     tech:"HTML, CSS, JavaScript, GSAP", live:"https://michailid1s.github.io/Revolut_Demo_Web/", code:"" },
-  { type:"web", title:"Chrome Hearts Demo Website", date:"Dec 2025 – Jan 2026",
+  { type:"web", title:"Chrome Hearts Demo Website", img:"images/chrome-hearts.jpg", date:"Dec 2025 – Jan 2026",
     desc:"A responsive, visually accurate replica of the Chrome Hearts brand website, focused on typography, layout fidelity and cross-browser compatibility.",
     tech:"HTML, CSS", live:"https://michailid1s.github.io/Chrome_Hearts_Demo_Web/home_page.html", code:"" },
-  { type:"web", title:"MET Hotel Demo Website, Thessaloniki", date:"Mar 2025 – Apr 2025",
+  { type:"web", title:"MET Hotel Demo Website, Thessaloniki", img:"images/met-hotel.jpg", date:"Mar 2025 – Apr 2025",
     desc:"A promotional website for a hotel in Thessaloniki, with booking-oriented UI, clean navigation, image galleries and a contact section.",
     tech:"HTML, CSS", live:"https://michailid1s.github.io/MET_Hotel_Demo_Web/homepage.html", code:"" },
-  { type:"web", title:"BMW Demo Website", date:"Nov 2024 – Dec 2024",
+  { type:"web", title:"BMW Demo Website", img:"images/bmw.jpg", date:"Nov 2024 – Dec 2024",
     desc:"A static multi-page website presenting BMW vehicle models, built with CSS grid and flexbox for a modern, mobile-friendly experience.",
     tech:"HTML, CSS", live:"https://michailid1s.github.io/BMW_Demo_Web/homepage.html", code:"" },
-  { type:"data", title:"Network Traffic Analyzer (Team Project)", date:"Jan 2025 – Apr 2025",
+  { type:"data", title:"Network Traffic Analyzer (Team Project)", img:"images/network-analyzer.jpg", date:"Jan 2025 – Apr 2025",
     desc:"A tool for capturing, analysing and visualising network traffic in real time. I contributed to the modular architecture, which covers capture, parsing, analysis, database and export layers, and to protocol parsers for HTTP, TCP, DNS, ARP and ICMP with anomaly detection for security threats. It includes a web dashboard.",
     tech:"Python, Scapy, SQLite, Dash/Plotly, pandas", live:"", code:"" },
-  { type:"data", title:"Restaurant Management System (Team Project)", date:"Apr 2025 – May 2025",
+  { type:"data", title:"Restaurant Management System (Team Project)", img:"images/restaurant-system.jpg", date:"Apr 2025 – May 2025",
     desc:"A desktop application for running a restaurant, covering table orders, a kitchen workflow, receipts, customer reservations, staff scheduling and sales reports. It has role-based login with customer accounts, and exports reports to Excel and PDF.",
     tech:"Python, Tkinter, SQLite, bcrypt, matplotlib, pandas", live:"", code:"" },
-  { type:"data", title:"Pandemic Resilience Platform", date:"",
+  { type:"data", title:"Pandemic Resilience Platform", img:"images/pandemic-platform.jpg", date:"",
     desc:"A Flask web platform for coordinating a pandemic response between citizens, healthcare workers, officials and merchants. It tracks vaccination and health data, monitors merchant stock of essential goods and lets officials set per-item purchase limits, with role-based dashboards and admin statistics.",
     tech:"Python, Flask, MySQL, Jinja2", live:"", code:"" },
-  { type:"data", title:"Weather Forecasting System",
+  { type:"data", title:"Weather Forecasting System", img:"images/weather-system.jpg",
     desc:"A secure client-server application that returns live weather for a requested city. A multi-threaded Python server handles clients over SSL/TLS with Fernet encryption and authentication, and fetches real-time data from the OpenWeatherMap API through a swappable service layer.",
-    tech:"Python, sockets, SSL/TLS, OpenWeatherMap API", live:"", code:"" }
+    tech:"Python, sockets, SSL/TLS, OpenWeatherMap API", live:"", code:"" },
 
+  { type:"games", title:"Flappy Bird", img:"images/flappy-bird.jpg", date:"",
+    desc:"A recreation of the classic side-scrolling arcade game, where the player taps to keep the bird in the air and guides it through gaps in moving pipes while the score increases.",
+    tech:"Unreal Engine 5, Blueprints, C++", live:"", code:"" },
+  { type:"games", title:"Brick Breaker", img:"images/brick-breaker.jpg", date:"",
+    desc:"A classic arcade game in which the player controls a paddle to bounce a ball and break all the bricks on the screen, with ball physics and collision handling.",
+    tech:"Unreal Engine 5, Blueprints, C++", live:"", code:"" },
+  { type:"games", title:"Ping Pong", img:"images/ping-pong.jpg", date:"",
+    desc:"A two-paddle table tennis game with ball physics, scoring and fast rallies, based on the original arcade classic.",
+    tech:"Unreal Engine 5, Blueprints, C++", live:"", code:"" },
+  { type:"games", title:"Dino Runner", img:"images/dino-runner.jpg", date:"",
+    desc:"An endless runner inspired by the Chrome offline dinosaur game, where the player jumps over obstacles as the speed increases and tries to beat their high score.",
+    tech:"Unreal Engine 5, Blueprints, C++", live:"", code:"" }
 ];
-const GROUPS = { web:"Web Development", data:"Software & Data" };
+const GROUPS = { web:"Web Development", data:"Software & Data", games:"Games" };
 const SKILLS = {
   "Web":           "HTML5, CSS3, JavaScript, React, Responsive Design, Cross-Browser Compatibility",
   "Python & data": "Python, SQL, SQLite, pandas, Dash/Plotly, Scapy",
@@ -168,6 +237,7 @@ const SKILLS = {
 };
 /* ========================== */
 
+const initials = t => t.replace(/\(.*?\)/g,"").split(/[\s,]+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 document.getElementById("list").innerHTML = Object.keys(GROUPS).map(g => {
@@ -175,6 +245,8 @@ document.getElementById("list").innerHTML = Object.keys(GROUPS).map(g => {
   if (!items.length) return "";
   return `<h3 class="group">${GROUPS[g]}</h3>` + items.map(p => `
     <article class="project">
+      <div class="thumb" aria-hidden="true">${esc(initials(p.title))}${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
+      <div class="body">
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.desc)}</p>
       <div class="meta">
@@ -185,11 +257,49 @@ document.getElementById("list").innerHTML = Object.keys(GROUPS).map(g => {
         ${p.live ? `<a class="btn live" href="${esc(p.live)}" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>` : ""}
         ${p.code ? `<a class="btn code" href="${esc(p.code)}" target="_blank" rel="noopener">Code</a>` : ""}
       </div>` : ""}
+      </div>
     </article>`).join("");
 }).join("");
 
 document.getElementById("skill-list").innerHTML =
   Object.entries(SKILLS).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+/* visitor feedback.
+   Paste a Formspree URL below (https://formspree.io/f/xxxxxxx) to receive each reaction by email without
+   the visitor leaving the page. If it stays empty, the visitor's email app opens with the message ready. */
+const FEEDBACK_URL = "";
+const FEEDBACK_EMAIL = "mixnikos123@gmail.com";
+(function(){
+  const form = document.getElementById("feedback"), status = document.getElementById("fb-status");
+  const chips = [...form.querySelectorAll(".chip")], msg = document.getElementById("fb-msg");
+  const btn = form.querySelector("button[type=submit]");
+  chips.forEach(c => c.addEventListener("click", () =>
+    c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true")));
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (form.elements._gotcha.value) return;
+    const liked = chips.filter(c => c.getAttribute("aria-pressed") === "true").map(c => c.textContent).join(", ");
+    const message = msg.value.trim();
+    if (!liked && !message) { status.textContent = "Pick at least one option or write a short message."; return; }
+    if (!FEEDBACK_URL) {
+      const body = "I liked: " + (liked || "-") + (message ? "\n\n" + message : "");
+      location.href = "mailto:" + FEEDBACK_EMAIL + "?subject=" + encodeURIComponent("Portfolio feedback") + "&body=" + encodeURIComponent(body);
+      status.textContent = "Opening your email app. Just press send. Thank you!";
+      return;
+    }
+    btn.disabled = true; status.textContent = "Sending…";
+    try {
+      const r = await fetch(FEEDBACK_URL, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+        body: JSON.stringify({ liked, message, page: location.href }) });
+      if (!r.ok) throw new Error();
+      status.textContent = "Thank you so much, it means a lot! ♥";
+      chips.forEach(c => c.setAttribute("aria-pressed", "false")); msg.value = "";
+    } catch (_) {
+      btn.disabled = false;
+      status.textContent = "Something went wrong. You can email me at " + FEEDBACK_EMAIL + " instead.";
+    }
+  });
+})();
+document.getElementById("stat-projects").textContent = PROJECTS.length;
 document.getElementById("year").textContent = new Date().getFullYear();
 
 /* small drifting dots in the background (loops forever) */
@@ -204,11 +314,11 @@ document.getElementById("year").textContent = new Date().getFullYear();
     w = innerWidth; h = innerHeight;
     cv.width = w * dpr; cv.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.min(90, Math.round(w * h / 16000));
+    const n = Math.min(150, Math.round(w * h / 9000));
     dots = Array.from({length:n}, () => ({
       x: Math.random()*w, y: Math.random()*h,
       r: 1 + Math.random()*1.8,
-      a: .18 + Math.random()*.32,
+      a: .15 + Math.random()*.30,
       vx: (Math.random()-.5)*.18,
       vy: -.05 - Math.random()*.16
     }));
@@ -221,6 +331,21 @@ document.getElementById("year").textContent = new Date().getFullYear();
         if (d.y < -4) { d.y = h + 4; d.x = Math.random()*w; }
         if (d.x < -4) d.x = w + 4; else if (d.x > w + 4) d.x = -4;
       }
+    }
+    /* faint lines between nearby dots */
+    const L = 110;
+    ctx.lineWidth = 1;
+    for (let i = 0; i < dots.length; i++) {
+      for (let j = i + 1; j < dots.length; j++) {
+        const dx = dots[i].x - dots[j].x, dy = dots[i].y - dots[j].y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < L) {
+          ctx.strokeStyle = `rgba(${rgb},${(1 - dist / L) * .13})`;
+          ctx.beginPath(); ctx.moveTo(dots[i].x, dots[i].y); ctx.lineTo(dots[j].x, dots[j].y); ctx.stroke();
+        }
+      }
+    }
+    for (const d of dots) {
       ctx.beginPath();
       ctx.arc(d.x, d.y, d.r, 0, 6.2832);
       ctx.fillStyle = `rgba(${rgb},${d.a})`;

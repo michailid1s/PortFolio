@@ -47,6 +47,12 @@ section>h2{font-size:1.5rem;margin-bottom:2rem}
 .project p{margin:0 0 .6rem;color:var(--muted);max-width:36rem}
 .meta{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;font-size:.9rem}
 .meta .tech{color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem 1rem;border-radius:999px;font-size:.9rem;font-weight:500;text-decoration:none;border:1px solid var(--accent);transition:background .15s,color .15s}
+.btn.live{background:var(--accent);color:var(--bg)}
+.btn.live:hover{background:#9bbcff;border-color:#9bbcff}
+.btn.code{color:var(--accent);background:transparent}
+.btn.code:hover{background:rgba(110,160,255,.14)}
 
 dl{margin:0;display:grid;grid-template-columns:8.5rem 1fr;gap:.75rem 1.5rem}
 dt{color:var(--muted);font-size:.95rem}
@@ -76,9 +82,9 @@ footer .small{color:var(--muted);font-size:.85rem;margin-top:2rem}
   <header>
     <a class="name" href="#">Nikos Michailidis</a>
     <nav aria-label="Main navigation">
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
       <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -86,22 +92,12 @@ footer .small{color:var(--muted);font-size:.85rem;margin-top:2rem}
   <main>
     <div class="intro">
       <h1>Junior Web Developer.</h1>
-      <p>I design and build responsive websites and web applications, with a growing focus on Python and data. Based in Thessaloniki, open to remote and hybrid work.</p>
+      <p>I design and create websites to meet all business needs. My goal is to deliver a professional and functional website. Based in Thessaloniki.</p>
       <div class="actions">
         <a href="#projects">Check out the projects</a>
-        <a href="Nikos_Michailidis_CV.pdf" download>Download CV</a>
+        <a href="file:///C:/Users/mixni/Downloads/Nikos_Michailidis_CV.pdf" download>Download CV</a>
       </div>
     </div>
-
-    <section id="projects" aria-labelledby="h-projects">
-      <h2 id="h-projects">Projects</h2>
-      <div id="list"></div>
-    </section>
-
-    <section id="skills" aria-labelledby="h-skills">
-      <h2 id="h-skills">Skills</h2>
-      <dl id="skill-list"></dl>
-    </section>
 
     <section id="about" class="about" aria-labelledby="h-about">
       <h2 id="h-about">About</h2>
@@ -114,6 +110,17 @@ footer .small{color:var(--muted);font-size:.85rem;margin-top:2rem}
         <span>University of Derby, Thessaloniki. 2023 – 2026</span>
       </div>
     </section>
+
+    <section id="skills" aria-labelledby="h-skills">
+      <h2 id="h-skills">Skills</h2>
+      <dl id="skill-list"></dl>
+    </section>
+
+    <section id="projects" aria-labelledby="h-projects">
+      <h2 id="h-projects">Projects</h2>
+      <div id="list"></div>
+    </section>
+
   </main>
 
   <footer id="contact">
@@ -138,9 +145,19 @@ const PROJECTS = [
   { type:"web", title:"BMW Demo Website", date:"Nov 2024 – Dec 2024",
     desc:"A static multi-page website presenting BMW vehicle models, built with CSS grid and flexbox for a modern, mobile-friendly experience.",
     tech:"HTML, CSS", live:"https://michailid1s.github.io/BMW_Demo_Web/homepage.html", code:"" },
-  { type:"data", title:"Network Traffic Analyzer (team project)", date:"Jan 2025 – Apr 2025",
+  { type:"data", title:"Network Traffic Analyzer (Team Project)", date:"Jan 2025 – Apr 2025",
     desc:"A tool for capturing, analysing and visualising network traffic in real time. I contributed to the modular architecture, which covers capture, parsing, analysis, database and export layers, and to protocol parsers for HTTP, TCP, DNS, ARP and ICMP with anomaly detection for security threats. It includes a web dashboard.",
-    tech:"Python, Scapy, SQLite, Dash/Plotly, pandas", live:"", code:"" }
+    tech:"Python, Scapy, SQLite, Dash/Plotly, pandas", live:"", code:"" },
+  { type:"data", title:"Restaurant Management System (Team Project)", date:"Apr 2025 – May 2025",
+    desc:"A desktop application for running a restaurant, covering table orders, a kitchen workflow, receipts, customer reservations, staff scheduling and sales reports. It has role-based login with customer accounts, and exports reports to Excel and PDF.",
+    tech:"Python, Tkinter, SQLite, bcrypt, matplotlib, pandas", live:"", code:"" },
+  { type:"data", title:"Pandemic Resilience Platform", date:"",
+    desc:"A Flask web platform for coordinating a pandemic response between citizens, healthcare workers, officials and merchants. It tracks vaccination and health data, monitors merchant stock of essential goods and lets officials set per-item purchase limits, with role-based dashboards and admin statistics.",
+    tech:"Python, Flask, MySQL, Jinja2", live:"", code:"" },
+  { type:"data", title:"Weather Forecasting System",
+    desc:"A secure client-server application that returns live weather for a requested city. A multi-threaded Python server handles clients over SSL/TLS with Fernet encryption and authentication, and fetches real-time data from the OpenWeatherMap API through a swappable service layer.",
+    tech:"Python, sockets, SSL/TLS, OpenWeatherMap API", live:"", code:"" }
+
 ];
 const GROUPS = { web:"Web Development", data:"Software & Data" };
 const SKILLS = {
@@ -161,11 +178,13 @@ document.getElementById("list").innerHTML = Object.keys(GROUPS).map(g => {
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.desc)}</p>
       <div class="meta">
-        <span class="tech">${esc(p.date)}</span>
+        ${p.date ? `<span class="tech">${esc(p.date)}</span>` : ""}
         <span class="tech">${esc(p.tech)}</span>
-        ${p.live ? `<a href="${esc(p.live)}" target="_blank" rel="noopener">Live site</a>` : ""}
-        ${p.code ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">Code</a>` : ""}
       </div>
+      ${(p.live || p.code) ? `<div class="links">
+        ${p.live ? `<a class="btn live" href="${esc(p.live)}" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>` : ""}
+        ${p.code ? `<a class="btn code" href="${esc(p.code)}" target="_blank" rel="noopener">Code</a>` : ""}
+      </div>` : ""}
     </article>`).join("");
 }).join("");
 

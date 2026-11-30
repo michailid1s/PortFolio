@@ -128,7 +128,7 @@ footer .small{color:var(--muted);font-size:.85rem;margin-top:2.5rem}
       <p>I turn ideas into fast, polished websites that look great on every screen and help your business stand out online. From the first sketch to the final launch, I care about every detail, so you get a site people remember and want to come back to.</p>
       <div class="actions">
         <a class="btn live" href="#projects">See my work <span aria-hidden="true">→</span></a>
-        <a class="btn code" href="Nikos_Michailidis_CV.pdf" download>Download CV</a>
+        <a class="btn code" href="./Nikos_Michailidis_CV.pdf" download="Nikos_Michailidis_CV.pdf">Download CV</a>
       </div>
       <div class="stats">
         <div><strong id="stat-projects">12</strong><span>Projects built</span></div>
@@ -264,10 +264,11 @@ document.getElementById("list").innerHTML = Object.keys(GROUPS).map(g => {
 document.getElementById("skill-list").innerHTML =
   Object.entries(SKILLS).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
 /* visitor feedback.
-   Paste a Formspree URL below (https://formspree.io/f/xxxxxxx) to receive each reaction by email without
-   the visitor leaving the page. If it stays empty, the visitor's email app opens with the message ready. */
-const FEEDBACK_URL = "";
+   Sends each reaction straight to your inbox via FormSubmit (no signup). The very first submission triggers an
+   activation email to FEEDBACK_EMAIL: open it and click "Activate". After that every message arrives automatically.
+   If sending fails, a Gmail compose window opens in a new tab with the message ready, so nothing is lost. */
 const FEEDBACK_EMAIL = "mixnikos123@gmail.com";
+const FEEDBACK_URL = "https://formsubmit.co/ajax/" + FEEDBACK_EMAIL;
 (function(){
   const form = document.getElementById("feedback"), status = document.getElementById("fb-status");
   const chips = [...form.querySelectorAll(".chip")], msg = document.getElementById("fb-msg");
@@ -280,23 +281,21 @@ const FEEDBACK_EMAIL = "mixnikos123@gmail.com";
     const liked = chips.filter(c => c.getAttribute("aria-pressed") === "true").map(c => c.textContent).join(", ");
     const message = msg.value.trim();
     if (!liked && !message) { status.textContent = "Pick at least one option or write a short message."; return; }
-    if (!FEEDBACK_URL) {
-      const body = "I liked: " + (liked || "-") + (message ? "\n\n" + message : "");
-      location.href = "mailto:" + FEEDBACK_EMAIL + "?subject=" + encodeURIComponent("Portfolio feedback") + "&body=" + encodeURIComponent(body);
-      status.textContent = "Opening your email app. Just press send. Thank you!";
-      return;
-    }
     btn.disabled = true; status.textContent = "Sending…";
     try {
       const r = await fetch(FEEDBACK_URL, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" },
-        body: JSON.stringify({ liked, message, page: location.href }) });
-      if (!r.ok) throw new Error();
+        body: JSON.stringify({ _subject:"Portfolio feedback", _template:"table", liked: liked || "-", message: message || "-", page: location.href }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || String(d.success) === "false") throw new Error();
       status.textContent = "Thank you so much, it means a lot! ♥";
       chips.forEach(c => c.setAttribute("aria-pressed", "false")); msg.value = "";
     } catch (_) {
-      btn.disabled = false;
-      status.textContent = "Something went wrong. You can email me at " + FEEDBACK_EMAIL + " instead.";
-    }
+      const body = "I liked: " + (liked || "-") + (message ? "\n\n" + message : "");
+      const url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(FEEDBACK_EMAIL) +
+        "&su=" + encodeURIComponent("Portfolio feedback") + "&body=" + encodeURIComponent(body);
+      window.open(url, "_blank", "noopener");
+      status.textContent = "Couldn't send it directly, so I opened an email draft instead. Just press send. Thank you!";
+    } finally { btn.disabled = false; }
   });
 })();
 document.getElementById("stat-projects").textContent = PROJECTS.length;

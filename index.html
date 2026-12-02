@@ -82,19 +82,6 @@ footer .lead{color:var(--muted);font-size:1.0625rem;max-width:36rem;margin-botto
 .card .k{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.2rem}
 .card .v{color:var(--ink);font-weight:500;overflow-wrap:anywhere}
 .card .v b{color:var(--accent);font-weight:500}
-.feedback{margin-top:1.25rem;padding:1.5rem;border:1px solid var(--line);border-radius:1rem;background:linear-gradient(135deg,rgba(var(--dot),.10),rgba(var(--dot),.02))}
-.feedback h3{font-size:1.3rem;margin-bottom:.4rem}
-.feedback p{margin:0 0 1rem;color:var(--muted);max-width:36rem}
-.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
-.chip{font:500 .9rem Inter,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
-.chip:hover{border-color:var(--accent)}
-.chip[aria-pressed="true"]{border-color:var(--accent);background:rgba(var(--dot),.18);color:var(--accent)}
-.feedback textarea{display:block;width:100%;resize:vertical;margin-bottom:1rem;padding:.75rem .9rem;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:.7rem;font:400 .95rem/1.5 Inter,system-ui,sans-serif}
-.feedback textarea::placeholder{color:var(--muted)}
-.feedback button.btn{font-family:inherit;cursor:pointer}
-.feedback button.btn:disabled{opacity:.6;cursor:default}
-.fb-status{margin:.9rem 0 0!important;min-height:1.5rem;font-size:.9rem}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 footer .small{color:var(--muted);font-size:.85rem;margin-top:2.5rem}
 
 @media (max-width:36rem){
@@ -125,10 +112,9 @@ footer .small{color:var(--muted);font-size:.85rem;margin-top:2.5rem}
     <div class="intro">
       <div class="badge"><i aria-hidden="true"></i>Open to junior roles and freelance projects</div>
       <h1>Junior Web Developer</h1>
-      <p>I turn ideas into fast, polished websites that look great on every screen and help your business stand out online. From the first sketch to the final launch, I care about every detail, so you get a site people remember and want to come back to.</p>
       <div class="actions">
         <a class="btn live" href="#projects">See my work <span aria-hidden="true">→</span></a>
-        <a class="btn code" href="./Nikos_Michailidis_CV.pdf" download="Nikos_Michailidis_CV.pdf">Download CV</a>
+        <a class="btn code" href="./Nikos_MichailidisCV.pdf" download="Nikos_Michailidis_CV.pdf">Download CV</a>
       </div>
       <div class="stats">
         <div><strong id="stat-projects">12</strong><span>Projects built</span></div>
@@ -170,20 +156,6 @@ footer .small{color:var(--muted);font-size:.85rem;margin-top:2.5rem}
       <a class="card" href="https://www.linkedin.com/in/nikos-michailidis-914a62309/" rel="noopener"><span class="k">LinkedIn</span><span class="v">Nikos Michailidis <b>↗</b></span></a>
       <a class="card" href="https://github.com/michailid1s" rel="noopener"><span class="k">GitHub</span><span class="v">michailid1s <b>↗</b></span></a>
     </div>
-    <form class="feedback" id="feedback" novalidate>
-      <h3>Enjoyed what you saw?</h3>
-      <p>Tell me what you liked. It only takes a few seconds and it genuinely makes my day.</p>
-      <div class="chips" role="group" aria-label="What did you like?">
-        <button type="button" class="chip" aria-pressed="false">The portfolio</button>
-        <button type="button" class="chip" aria-pressed="false">The design</button>
-        <button type="button" class="chip" aria-pressed="false">The projects</button>
-        <button type="button" class="chip" aria-pressed="false">Working together</button>
-      </div>
-      <textarea id="fb-msg" rows="2" maxlength="300" placeholder="Add a short message (optional)" aria-label="Short message"></textarea>
-      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn live" type="submit">Send feedback <span aria-hidden="true">♥</span></button>
-      <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
-    </form>
     <p class="small">Based in Thessaloniki, Greece · © <span id="year"></span> Nikos Michailidis</p>
   </footer>
 </div>
@@ -266,41 +238,6 @@ document.getElementById("list").innerHTML = Object.keys(GROUPS).map(g => {
 
 document.getElementById("skill-list").innerHTML =
   Object.entries(SKILLS).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
-/* visitor feedback.
-   Sends each reaction straight to your inbox via FormSubmit (no signup). The very first submission triggers an
-   activation email to FEEDBACK_EMAIL: open it and click "Activate". After that every message arrives automatically.
-   If sending fails, a Gmail compose window opens in a new tab with the message ready, so nothing is lost. */
-const FEEDBACK_EMAIL = "mixnikos123@gmail.com";
-const FEEDBACK_URL = "https://formsubmit.co/ajax/" + FEEDBACK_EMAIL;
-(function(){
-  const form = document.getElementById("feedback"), status = document.getElementById("fb-status");
-  const chips = [...form.querySelectorAll(".chip")], msg = document.getElementById("fb-msg");
-  const btn = form.querySelector("button[type=submit]");
-  chips.forEach(c => c.addEventListener("click", () =>
-    c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true")));
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-    if (form.elements._gotcha.value) return;
-    const liked = chips.filter(c => c.getAttribute("aria-pressed") === "true").map(c => c.textContent).join(", ");
-    const message = msg.value.trim();
-    if (!liked && !message) { status.textContent = "Pick at least one option or write a short message."; return; }
-    btn.disabled = true; status.textContent = "Sending…";
-    try {
-      const r = await fetch(FEEDBACK_URL, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" },
-        body: JSON.stringify({ _subject:"Portfolio feedback", _template:"table", liked: liked || "-", message: message || "-", page: location.href }) });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok || String(d.success) === "false") throw new Error();
-      status.textContent = "Thank you so much, it means a lot! ♥";
-      chips.forEach(c => c.setAttribute("aria-pressed", "false")); msg.value = "";
-    } catch (_) {
-      const body = "I liked: " + (liked || "-") + (message ? "\n\n" + message : "");
-      const url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(FEEDBACK_EMAIL) +
-        "&su=" + encodeURIComponent("Portfolio feedback") + "&body=" + encodeURIComponent(body);
-      window.open(url, "_blank", "noopener");
-      status.textContent = "Couldn't send it directly, so I opened an email draft instead. Just press send. Thank you!";
-    } finally { btn.disabled = false; }
-  });
-})();
 document.getElementById("stat-projects").textContent = PROJECTS.length;
 document.getElementById("year").textContent = new Date().getFullYear();
 
